@@ -180,6 +180,11 @@ if [ "$JB_SVC" = "active" ] && [ "$JB_JOBS_TODAY" -gt 0 ] && [ "$JB_JOBS_DONE" -
     log "OK: JetBackup5 active - $JB_JOBS_DONE/$JB_JOBS_TODAY job(s) finalized today, $JB_ITEMS_OK backup item(s) completed, 0 daemon errors"
     JB_OK="yes"
     PASS=$((PASS+1))
+elif [ "$JB_SVC" = "inactive" ] && [ ! -d "$JB_QUEUE" ]; then
+    # JetBackup5 not installed on this server — the cPanel-native checks below
+    # cover backups instead, so there is nothing to fail here.
+    skip "JetBackup5 not installed on this server - relying on cPanel native backup checks"
+    SKIP=$((SKIP+1))
 else
     alert "JetBackup5 problem - service=$JB_SVC jobs_today=$JB_JOBS_TODAY jobs_done=$JB_JOBS_DONE items_ok=$JB_ITEMS_OK daemon_errors=$JB_DAEMON_ERRS"
     FAIL=$((FAIL+1))

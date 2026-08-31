@@ -245,8 +245,10 @@ elif [ "$REQUIRE_REMOTE" = "0" ] || [ -z "$HOST" ]; then
 elif [ -f "$NETRC" ]; then
     FTP_LIST=$(curl -sS --netrc-file "$NETRC" --connect-timeout 15 -m 30 "ftp://$USER@$HOST/$REMOTE_PREFIX/$TODAY/" 2>&1)
     if echo "$FTP_LIST" | grep -q "accounts"; then
-        FTP_FILES=$(echo "$FTP_LIST" | grep -c ".tar.gz")
-        log "OK: FTP backup exists for $TODAY - $FTP_FILES tar.gz files"
+        # The backup archives live inside accounts/ — count them there, not in $TODAY/
+        FTP_ACCT=$(curl -sS --netrc-file "$NETRC" --connect-timeout 15 -m 30 "ftp://$USER@$HOST/$REMOTE_PREFIX/$TODAY/accounts/" 2>&1)
+        FTP_FILES=$(echo "$FTP_ACCT" | grep -c ".tar.gz")
+        log "OK: FTP backup exists for $TODAY - $FTP_FILES tar.gz file(s) in accounts/"
         PASS=$((PASS+1))
     else
         alert "FTP backup NOT found for $TODAY at $REMOTE_PREFIX/$TODAY/"

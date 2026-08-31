@@ -20,7 +20,7 @@ values are ever committed.
 | 1 | 11 cPanel services (httpd, exim, dovecot, mysqld, …; DNS accepts **BIND** or **PowerDNS**) | each is active |
 | 2 | 16 TCP ports (80, 443, 22, 21, 25, 53, 110, 143, 465, 587, 993, 995, 2083, 2087, 2096, 3306) | each responds on 127.0.0.1 |
 | 3 | cPanel (2083) & WHM (2087) HTTPS | respond 200/301/302/401/403 |
-| 4 | JetBackup5 daemon | active, ≥1 job finalized today, ≥1 item completed, 0 daemon errors |
+| 4 | JetBackup5 daemon | active, ≥1 job finalized today, ≥1 item completed, 0 daemon errors — **SKIP** if JetBackup5 isn't installed (cPanel-native checks cover it) |
 | 5 | Local backup exists | JetBackup5 OK, *or* `/backup/$TODAY/` present & not incomplete |
 | 6 | Remote transport | JetBackup5 OK, *or* cPanel has ≥1 configured backup destination |
 | 7 | Remote backup exists | JetBackup5 OK, *or* FTP listing of the destination has today's files |
